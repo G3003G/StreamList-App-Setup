@@ -32,7 +32,9 @@ const navigation = [
 function readSavedValue(key, fallback) {
   try {
     const saved = window.localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
+    if (saved === null) return fallback;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : fallback;
   } catch {
     return fallback;
   }
